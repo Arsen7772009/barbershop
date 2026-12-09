@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись в барбершоп</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <button id="backBtn" class="back-btn" hidden>← Назад</button>
+    <h1 class="title">Запись в барбершоп</h1>
+    <div id="progress" class="progress">Шаг 1 из 6</div>
+  </header>
+
+  <main class="container">
+
+    <!-- Шаг 1: пол -->
+    <section id="step1" class="screen active">
+      <h2>Кто записывается?</h2>
+      <div class="options">
+        <button class="option-btn" data-gender="male">Мужчина</button>
+        <button class="option-btn" data-gender="female">Женщина</button>
+      </div>
+    </section>
+
+    <!-- Шаг 2: услуга и длина волос -->
+    <section id="step2" class="screen">
+      <h2>Что будем делать?</h2>
+      <div id="serviceOptions" class="options"></div>
+      <h2>Длина волос</h2>
+      <div id="lengthOptions" class="options"></div>
+      <p id="serviceInfo" class="info"></p>
+      <button id="step2Next" class="primary-btn" disabled>Дальше</button>
+    </section>
+
+    <!-- Шаг 3: мастер -->
+    <section id="step3" class="screen">
+      <h2>Выберите мастера</h2>
+      <div id="mastersList" class="masters"></div>
+    </section>
+
+    <!-- Шаг 4: день -->
+    <section id="step4" class="screen">
+      <h2>Выберите день</h2>
+      <div id="daysList" class="days"></div>
+    </section>
+
+    <!-- Шаг 5: время -->
+    <section id="step5" class="screen">
+      <h2>Выберите время</h2>
+      <div id="timeGrid" class="time-grid"></div>
+    </section>
+
+    <!-- Шаг 6: контакты и подтверждение -->
+    <section id="step6" class="screen">
+      <h2>Ваши данные</h2>
+      <div id="summary" class="summary"></div>
+      <input type="text" id="clientName" placeholder="Ваше имя">
+      <input type="tel" id="clientPhone" placeholder="Номер телефона">
+      <textarea id="clientComment" placeholder="Комментарий (необязательно)"></textarea>
+      <button id="submitBtn" class="primary-btn">Записаться</button>
+    </section>
+
+    <!-- Финальный экран -->
+    <section id="stepDone" class="screen">
+      <h2>Вы записаны!</h2>
+      <p id="doneText" class="info"></p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

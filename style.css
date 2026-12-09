@@ -1,0 +1,225 @@
+/* Цвета и шрифт сайта. Поменяете здесь, и поменяется везде */
+:root {
+  --color-bg: #14110d;
+  --color-card: #1f1a14;
+  --color-text: #f5efe6;
+  --color-accent: #d4a537;
+  --color-accent-text: #14110d;
+  --color-busy: #3a342c;
+  --color-busy-text: #857b6c;
+  --radius: 12px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Шапка */
+.header {
+  position: relative;
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-card);
+}
+
+.title {
+  font-size: 22px;
+}
+
+.progress {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-busy-text);
+}
+
+.back-btn {
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Контейнер и экраны */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen h2 {
+  margin: 16px 0 12px;
+  font-size: 20px;
+}
+
+/* Кнопки выбора */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn,
+.primary-btn {
+  padding: 16px;
+  font-size: 17px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.option-btn.selected,
+.primary-btn {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.primary-btn:disabled {
+  background: var(--color-busy);
+  border-color: var(--color-busy);
+  color: var(--color-busy-text);
+  cursor: not-allowed;
+}
+
+.info {
+  margin-top: 16px;
+  color: var(--color-busy-text);
+}
+
+/* Карточки мастеров */
+.masters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.master-card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+}
+
+.master-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-busy);
+  background-size: cover;
+  background-position: center;
+}
+
+.master-name {
+  padding: 10px 6px;
+  font-size: 15px;
+}
+
+/* Дни */
+.days {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.day-btn {
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.day-btn:disabled {
+  border-color: var(--color-busy);
+  color: var(--color-busy-text);
+  cursor: not-allowed;
+}
+
+/* Сетка времени */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.time-btn {
+  padding: 14px 0;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.time-btn:disabled {
+  background: var(--color-busy);
+  color: var(--color-busy-text);
+  font-weight: normal;
+  cursor: not-allowed;
+}
+
+/* Итог и поля ввода */
+.summary {
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  line-height: 1.6;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-busy);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
