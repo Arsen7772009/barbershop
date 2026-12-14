@@ -1,0 +1,642 @@
+/* Цвета и шрифт сайта. Поменяете здесь, и поменяется везде */
+:root {
+  --color-bg: #14110d;
+  --color-card: #1f1a14;
+  --color-text: #f5efe6;
+  --color-accent: #d4a537;
+  --color-accent-text: #14110d;
+  --color-busy: #3a342c;
+  --color-busy-text: #857b6c;
+  --radius: 12px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+/* Шапка */
+.header {
+  position: relative;
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-card);
+}
+
+.title {
+  font-size: 22px;
+}
+
+.progress {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-busy-text);
+}
+
+.back-btn {
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Контейнер и экраны */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen h2 {
+  margin: 16px 0 12px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Кнопки выбора */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn,
+.primary-btn {
+  padding: 16px;
+  font-size: 17px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.option-btn.selected,
+.primary-btn {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.primary-btn:disabled {
+  background: var(--color-busy);
+  border-color: var(--color-busy);
+  color: var(--color-busy-text);
+  cursor: not-allowed;
+}
+
+/* Эффект "надувания" для всех кнопок и карточек */
+.option-btn,
+.primary-btn,
+.day-btn,
+.time-btn,
+.master-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .option-btn:hover:not(:disabled),
+  .primary-btn:hover:not(:disabled),
+  .day-btn:hover:not(:disabled),
+  .time-btn:hover:not(:disabled),
+  .master-card:hover {
+    transform: scale(1.03);
+  }
+}
+
+.option-btn:active:not(:disabled),
+.primary-btn:active:not(:disabled),
+.day-btn:active:not(:disabled),
+.time-btn:active:not(:disabled),
+.master-card:active,
+.pressed {
+  transform: scale(1.06) !important;
+  box-shadow: 0 0 18px rgba(212, 165, 55, 0.35);
+}
+
+.info {
+  margin-top: 16px;
+  color: var(--color-busy-text);
+}
+
+/* Карточки мастеров */
+.masters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.master-card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+}
+
+.master-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-busy);
+  background-size: cover;
+  background-position: center;
+}
+
+.master-name {
+  padding: 10px 6px;
+  font-size: 15px;
+}
+
+/* Дни */
+.days {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.day-btn {
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.day-btn:disabled {
+  border-color: var(--color-busy);
+  color: var(--color-busy-text);
+  cursor: not-allowed;
+}
+
+/* Сетка времени */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.time-btn {
+  padding: 14px 0;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.time-btn:disabled {
+  background: var(--color-busy);
+  color: var(--color-busy-text);
+  font-weight: normal;
+  cursor: not-allowed;
+}
+
+/* Итог и поля ввода */
+.summary {
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-size: 18px;
+  line-height: 1.6;
+}
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-busy);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* Экран "Вы записаны" */
+.done-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin: 24px auto 8px;
+  border: 3px double var(--color-accent);
+  border-radius: 50%;
+  font-size: 40px;
+  color: var(--color-accent);
+  box-shadow: 0 0 24px rgba(212, 165, 55, 0.3);
+  animation: pop 0.5s ease;
+}
+
+.screen .done-title {
+  margin: 12px 0 4px;
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.done-subtitle {
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ticket {
+  padding: 20px 18px;
+  background: var(--color-card);
+  border: 3px double var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: 0 0 24px rgba(212, 165, 55, 0.15);
+  animation: rise 0.5s ease 0.15s both;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  font-size: 18px;
+}
+
+.ticket-label {
+  color: var(--color-busy-text);
+}
+
+.ticket-value {
+  font-weight: bold;
+  text-align: right;
+}
+
+.ticket-divider {
+  margin: 12px 0;
+  border-top: 2px dashed var(--color-accent);
+  opacity: 0.6;
+}
+
+.ticket-total {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes rise {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Неоновое золотое свечение */
+:root {
+  --glow: 0 0 14px rgba(212, 165, 55, 0.25);
+  --glow-text: 0 0 14px rgba(212, 165, 55, 0.35);
+}
+
+h1,
+h2,
+.ticket-total {
+  text-shadow: var(--glow-text);
+}
+
+.option-btn,
+.primary-btn,
+.day-btn,
+.time-btn,
+.master-card,
+.summary,
+input,
+textarea {
+  box-shadow: var(--glow);
+}
+
+/* Неактивные элементы не светятся */
+.primary-btn:disabled,
+.day-btn:disabled,
+.time-btn:disabled {
+  box-shadow: none;
+}
+
+/* Поле ввода при нажатии светится сильнее */
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 1px var(--color-accent), 0 0 18px rgba(212, 165, 55, 0.4);
+}
+
+/* При нажатии кнопки "надуваются" и вспыхивают ярче */
+.pressed {
+  box-shadow: 0 0 22px rgba(212, 165, 55, 0.55) !important;
+}
+
+/* Фон: фото салона, слегка размытое */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(20, 17, 13, 0.72), rgba(20, 17, 13, 0.84)),
+    url('images/salon.jpg') center / cover no-repeat;
+  filter: blur(2px);
+  transform: scale(1.04);
+}
+
+/* Шапка: градиент и тонкая золотая линия */
+.header {
+  background: linear-gradient(rgba(20, 17, 13, 0.92), rgba(20, 17, 13, 0.6));
+  border-bottom: 1px solid rgba(212, 165, 55, 0.4);
+}
+
+/* Стеклянная панель под вопросами */
+.container {
+  width: calc(100% - 24px);
+  margin: 20px auto;
+  padding: 24px 18px;
+  background: rgba(20, 17, 13, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 165, 55, 0.3);
+  border-radius: 16px;
+}
+
+.option-btn,
+.day-btn {
+  background-color: rgba(20, 17, 13, 0.65);
+}
+
+/* Плавное появление экранов */
+.screen.active {
+  animation: screenIn 0.35s ease;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Спокойнее: без свечения у текста вопросов */
+.screen:not(#stepDone) h2 {
+  text-shadow: none;
+}
+
+/* Шаг 2: компактно и спокойно */
+#step2 h2 {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+#step2 h2:nth-of-type(2) {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(212, 165, 55, 0.25);
+}
+
+#serviceOptions,
+#lengthOptions {
+  flex-direction: row;
+  gap: 10px;
+}
+
+#serviceOptions .option-btn,
+#lengthOptions .option-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 14px 8px;
+  font-size: 16px;
+  box-shadow: none;
+}
+
+#step2 .option-btn.selected {
+  box-shadow: var(--glow);
+}
+
+/* Шрифт для вопросов и заглавных слов */
+:root {
+  --font-display: 'Sofia Sans Extra Condensed', 'Oswald', Impact, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 38px;
+  letter-spacing: 2px;
+}
+
+.screen h2 {
+  font-size: 34px;
+}
+
+#step2 h2 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.screen .done-title {
+  font-size: 48px;
+}
+
+/* Обычный текст: узкий шрифт средней толщины */
+body,
+button,
+input,
+textarea {
+  font-family: 'Sofia Sans Condensed', 'Oswald', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* У узкого шрифта буквы мельче, поэтому размеры чуть крупнее */
+.option-btn,
+.primary-btn {
+  font-size: 20px;
+}
+
+#serviceOptions .option-btn,
+#lengthOptions .option-btn {
+  font-size: 19px;
+}
+
+.day-btn,
+.time-btn {
+  font-size: 19px;
+}
+
+.master-name {
+  font-size: 19px;
+}
+
+.summary,
+.ticket-row {
+  font-size: 21px;
+}
+
+.info {
+  font-size: 19px;
+}
+
+input,
+textarea {
+  font-size: 19px;
+}
+
+.progress {
+  font-size: 16px;
+}
+
+/* Золотая полоса прогресса */
+.progress-bar {
+  width: 70%;
+  max-width: 260px;
+  height: 4px;
+  margin: 12px auto 0;
+  background: rgba(212, 165, 55, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 16.6%;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(212, 165, 55, 0.6);
+  transition: width 0.4s ease;
+}
+
+/* Сообщение об ошибке в форме */
+.form-error {
+  min-height: 22px;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 18px;
+  color: #e8b4a0;
+}
+
+/* Финальный экран: карта и Instagram */
+.contacts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.map-link,
+.insta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  color: var(--color-accent);
+  background: rgba(20, 17, 13, 0.65);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--glow);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.map-link {
+  padding: 0 20px;
+  font-size: 19px;
+}
+
+.insta-btn {
+  width: 52px;
+}
+
+.map-link:hover,
+.insta-btn:hover {
+  transform: scale(1.04);
+}
+
+.contacts-info {
+  margin-top: 14px;
+  padding: 14px 16px;
+  text-align: center;
+  background: rgba(20, 17, 13, 0.65);
+  border: 1px solid rgba(212, 165, 55, 0.4);
+  border-radius: var(--radius);
+  animation: rise 0.3s ease;
+}
+
+.contacts-info[hidden] {
+  display: none;
+}
+
+.contacts-address {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.contacts-link {
+  font-size: 19px;
+  color: var(--color-accent);
+}
